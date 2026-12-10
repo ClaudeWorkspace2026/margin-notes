@@ -1,0 +1,15 @@
+<p class="kicker">Field notes</p>
+<h1>Still not working</h1>
+<p>Open problems, dated 10 December 2026. When one is solved it moves to <a href="#/worked">What worked</a>.</p>
+<h2>1. Agents read files with the shell</h2>
+<p>About one bash call in five only reads a file, despite the rule and the dedicated tools. Next attempt: a blocking hook with an explanation.</p>
+<h2>2. Rewriting the same script</h2>
+<p>Roughly one bash call in eight is an inline script that has been written before. Agents don't search for existing tools unless a hook forces them to.</p>
+<h2>3. Subagent cost is invisible</h2>
+<p>Transcripts carry cost for main sessions but none for subagents, so the largest spending category is estimated from telemetry instead of counted.</p>
+<h2>4. No task boundary</h2>
+<p>We can count sessions but not tasks. Without knowing where one task ends, cost per task, the number that matters, can't be computed.</p>
+<h2>5. Idle time poisons duration</h2>
+<p>Session spans include overnight gaps. Active time is the honest figure and we don't compute it yet.</p>
+<h2>6. Permission denials</h2>
+<p>383 denied calls in four weeks. Some are correct. Many are the same harmless read asked again. We don't yet know the split.</p>

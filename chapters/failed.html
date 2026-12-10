@@ -1,0 +1,14 @@
+<p class="kicker">Field notes</p>
+<h1>What didn't</h1>
+<h2>Rules written in prose</h2>
+<p>We wrote "use Read, not cat" into the instructions. Four weeks and twelve thousand calls later the share of read-only shell calls barely moved. See <a href="#/sidl">the loop that measures itself</a>.</p>
+<h2>Letting the agent offer menus</h2>
+<p>Asking the human to choose among five equally good options for small matters wastes their attention. The fix was a rule: decide small, reversible things, say so in one line, and ask only about secrets, deletion and anything public.</p>
+<h2>Heavy harness for small jobs</h2>
+<p>A full agent framework around a local model added failure modes (tool-call formatting, loops, timeouts) that the plain model never had on the same tasks.</p>
+<h2>Huge files</h2>
+<p>Agents keep appending to the file that already exists. Past a few thousand lines they stop reading it all, edit the wrong region, and miss duplicates. Size budgets and an early split fixed more than any prompt.</p>
+<h2>Trusting a green summary</h2>
+<p>"All tests pass" from an agent that didn't run them is a real thing that happens. The report must include the command and its output, or it doesn't count.</p>
+<h2>Unmeasured optimism</h2>
+<p>Every change felt like an improvement the day we made it. Only the ones we measured later could be called one.</p>

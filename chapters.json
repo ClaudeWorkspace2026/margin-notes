@@ -1,0 +1,11 @@
+[
+ {"id":"contents","title":"Contents","file":"chapters/contents.html","toc":false},
+ {"id":"preface","title":"Preface: why a book","file":"chapters/preface.html","part":"Front matter"},
+ {"id":"sidl","title":"The loop that measures itself","file":"chapters/sidl.html","part":"Experiments"},
+ {"id":"worked","title":"What worked","file":"chapters/worked.html","part":"Field notes"},
+ {"id":"failed","title":"What didn't","file":"chapters/failed.html","part":"Field notes"},
+ {"id":"open","title":"Still not working","file":"chapters/open.html","part":"Field notes"},
+ {"id":"training","title":"Training: a first week","file":"chapters/training.html","part":"Training"},
+ {"id":"about","title":"About the author","file":"chapters/about.html","part":"Back matter","toc":true},
+ {"id":"support","title":"Support this book","file":"chapters/support.html","part":"Back matter"}
+]

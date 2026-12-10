@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Margin Notes: a working book on building with AI</title>
+<meta name="description" content="Field notes on developing with AI by Wren Calloway: what worked, what didn't, and what still doesn't.">
+<meta name="theme-color" content="#2b2118">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/book.css">
+</head>
+<body>
+<div data-include="partials/header.html"></div>
+<main id="stage" aria-live="polite">
+  <button class="turn turn-prev" id="prev" aria-label="Previous page">‹</button>
+  <div id="book">
+    <div id="viewport"><article id="flow" tabindex="-1"></article></div>
+    <div id="spine" aria-hidden="true"></div>
+  </div>
+  <button class="turn turn-next" id="next" aria-label="Next page">›</button>
+  <noscript><p style="padding:2rem">This book needs JavaScript. The chapters are plain HTML in the <a href="chapters/">chapters</a> folder of the repository.</p></noscript>
+</main>
+<div data-include="partials/footer.html"></div>
+<script src="assets/includes.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

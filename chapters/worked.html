@@ -1,0 +1,16 @@
+<p class="kicker">Field notes</p>
+<h1>What worked</h1>
+<h2>Acceptance criteria before work</h2>
+<p>Writing down what "done" means before the agent starts removes the most common failure: a confident summary of work that doesn't do the thing. Three lines are enough.</p>
+<h2>One worktree per task</h2>
+<p>Each task gets its own branch and folder, and ships the same session. Work never piles up on main, and two agents can't trample each other's edits.</p>
+<h2>The tester is not the builder</h2>
+<p>An agent that writes the code and the test for it will write a test the code passes. A second agent writes tests from the spec, and the builder only runs them. Failures went up at first. That was the point.</p>
+<h2>Cheap models for first passes</h2>
+<p>Summaries, extraction, screenshot sanity checks and rough drafts go to the cheapest model that can do them, often a local one. The expensive model is kept for judgment: architecture, anything irreversible, and review.</p>
+<h2>Hooks beat reminders</h2>
+<p>A hook that refuses the wrong action and says what to do instead works the first time. A sentence in an instructions file works some of the time.</p>
+<h2>Direct local model plus tests</h2>
+<p>For small coding jobs, calling a local model directly and running the test suite beat wrapping it in a heavier agent harness. Less machinery, fewer places to fail, and the tests give an unambiguous verdict.</p>
+<h2>A log you can query</h2>
+<p>Nothing above would have been known without recorded sessions and a script to read them. Start logging before you have a question.</p>

@@ -1,0 +1,26 @@
+<p class="kicker">Experiments · 10 December 2026</p>
+<h1>The loop that measures itself</h1>
+<p>Every working session with an agent leaves a transcript. Ours were piling up unread, so we built a small loop to read them: collect every session, count what happened, change one habit, and check the next batch of sessions to see whether the habit changed. We call it SIDL, a self-improvement development lifecycle. It is plain plan, do, check, act, driven by data.</p>
+<h2>Today's run</h2>
+<p>The collector (version 10) read 446 main-agent sessions and 643 subagent sessions across twenty-seven days, from 13 November to 10 December.</p>
+<table>
+<tr><th>Measure</th><th>Value</th></tr>
+<tr><td>Tool calls (main)</td><td>20,151</td></tr>
+<tr><td>Errors</td><td>5.0%, of which 4.2% real failures</td></tr>
+<tr><td>Denied by permissions</td><td>383</td></tr>
+<tr><td>Bash calls that only read files</td><td>19%</td></tr>
+<tr><td>Bash calls that contain a read</td><td>53%</td></tr>
+<tr><td>Inline Python scripts</td><td>11% of bash calls</td></tr>
+<tr><td>Prompt cache hit rate</td><td>98%</td></tr>
+<tr><td>Output tokens</td><td>14.1 million (main), 15.3 million (subagents)</td></tr>
+</table>
+<h2>Did the habits change?</h2>
+<p>Two rules were under test. Rule one: use the dedicated Read, Grep and Glob tools instead of shell commands to look at files. Baseline was 21% of bash calls being pure reads. Now it is 18.5%, over nearly 12,000 calls. Our tolerance was five points, so the verdict is <em>no change</em>. The rule is written down, the agents can recite it, and they still reach for <code>cat</code>.</p>
+<p>Rule two: stop rewriting the same inline script. Baseline 15%, now 12.7%. Again, no change within tolerance.</p>
+<blockquote>Writing a rule in a prompt file is not a change in behaviour. It is a hope. The log is the only thing that can tell you which one you have.</blockquote>
+<h2>One real win</h2>
+<p>The one thing that did move was the tool itself. A profiling pass on the collector in the previous cycle made it 15% faster overall and the tokenizer 55% faster, with all 28 summaries byte-identical before and after. Optimising code is easy to verify. Optimising an agent's habits is not.</p>
+<h2>An honest wrinkle</h2>
+<p>Today's run was reported as six times slower than the median. That is cache warmth: the transcript folder had grown to roughly 1.8 GB and the first read after a long gap is cold. The loop flagged it anyway, correctly, and we left the warning in the log rather than excusing it.</p>
+<h2>What we do next</h2>
+<p>Stop adding prose rules for the two stubborn habits and move them into hooks that block the call and say why. If the share still doesn't drop after that, the hook is wrong, not the agent.</p>
